@@ -15,7 +15,7 @@ Changes made from the original version include:
     98,282 nodes
     166,355 elements
 ---
-This repository contains:
+#This repository contains:
 
     Python scripts to build mesh metric rasters and Gmsh input files in qmesh3
     A curated shapefiles/ directory containing domain outlines, resolution outlines, and refinement regions
@@ -86,7 +86,7 @@ source qmesh-venv/bin/activate
 python mesh_generation.py
 
 
-### Outputs
+## Outputs
 
 Running `mesh_generation.py` typically produces (names depend on your config):
 - One or more metric rasters: `*.nc` (e.g. `overall_domain.nc`, `PFmesh.nc`, `FoWmesh.nc`)
