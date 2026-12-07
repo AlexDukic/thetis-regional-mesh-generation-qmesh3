@@ -1,22 +1,25 @@
-# thetis-regional-mesh-generation
+# thetis-regional-mesh-generation-qmesh3
 
-Generate regional-scale unstructured meshes for the **Thetis** coastal ocean model using QGIS-derived shapefiles plus
-**qmesh/qmesh3** to produce **Gmsh** `.geo/.fld` inputs, then run **gmsh** to create a `.msh` mesh and optionally convert
-it to a shapefile for visualisation in QGIS. The included configuration focuses on the Pentland Firth and Orkney waters,
-but the mesh configuration and GIS inputs can be adapted for any region.
+This repository contains a qmesh3-compatible adaptation of the original University of Edinburgh HydroComputation regional mesh generation workflow.
 
-This repository contains:
-- **Python scripts** to build mesh metric rasters and Gmsh input files
-- A curated `shapefiles/` directory containing domain outlines, resolution outlines, and refinement regions
+Changes made from the original version include:
 
+   - Configured the workflow to use qmesh3 instead of the legacy qmesh package.
+   - Added qmesh3 compatibility utilities.
+   - Modified Gmsh mesh generation to write meshes in MSH2 format (-format msh2) so that qmesh3.readGmsh() can successfully read generated meshes.
+   - Successfully tested using qmesh3 and Gmsh 4.15.2.
+   - Successfully generated:
+
+    OrkneysAdjoint-v0.msh
+    OrkneysAdjoint-v0.shp
+    98,282 nodes
+    166,355 elements
 ---
+This repository contains:
 
-## Project layout (high level)
+    Python scripts to build mesh metric rasters and Gmsh input files in qmesh3
+    A curated shapefiles/ directory containing domain outlines, resolution outlines, and refinement regions
 
-- `mesh_generation.py` — main workflow: build `.geo/.fld`, optionally reuse `.nc` rasters, run `gmsh`, then export a mesh shapefile
-- `msh_to_shp.py` — standalone utility to convert an existing Gmsh mesh to a shapefile
-- `input_params.py` — configuration for the overall domain + nested higher-resolution inner domains
-- `shapefiles/` — input GIS layers (outlines, resolution outlines, refinement regions, plus some base files)
 
 ---
 
@@ -40,24 +43,7 @@ There are two options for installing and running qmesh:
 Install qmesh3 following its [installation instructions](https://github.com/qmesh3/qmesh3/tree/master).
 Install `gmsh` separately and ensure the `gmsh` executable is on your `PATH`.
 
-#### qmeshcontainers and Docker
 
-```bash
-python -m pip install qmeshcontainers
-```
-
-Once `qmeshcontainers` is installed, grant your user access to Docker:
-
-```bash
-sudo groupadd docker
-sudo usermod -aG docker "$USER"
-```
-
-Log out and back in for the new group membership to take effect, then verify Docker:
-
-```bash
-docker run hello-world
-```
 
 ---
 
@@ -98,23 +84,7 @@ From the repository root, with `qmesh3`:
 ```bash
 source qmesh-venv/bin/activate
 python mesh_generation.py
-```
 
-or with `qmeshcontainers`:
-
-```bash
-source qmesh-venv/bin/activate
-qmeshcontainer -mwd
-cd <PATH_TO_REPO>
-python mesh_generation.py
-```
-
-`qmeshcontainer -mwd` starts in the parent directory, so change back to the repository directory inside the container before running the script.
-
-Inside `mesh_generation.py` you can control:
-- `qmesh_version` (`"qmesh3"` or `"qmeshcontainers"`)
-- `new_fld_files` (generate fresh `.geo/.fld`)
-- `load_existing_raster` (reuse existing `.nc` rasters instead of regenerating)
 
 ### Outputs
 
@@ -127,15 +97,7 @@ Running `mesh_generation.py` typically produces (names depend on your config):
 
 Note: the `.geo/.fld/.nc/.msh/.log` files are written inside the `shapefiles/` directory because the script changes into that folder.
 
-### Converting an existing mesh
 
-To create QGIS-friendly shapefile output from an existing mesh without regenerating it:
-
-```bash
-python msh_to_shp.py shapefiles/OrkneysAdjoint-v0.msh
-```
-
-Use `--qmesh-version qmesh3` when using qmesh3, or `--coordinate-system` to override the default `EPSG:32630` mesh CRS.
 
 ---
 
