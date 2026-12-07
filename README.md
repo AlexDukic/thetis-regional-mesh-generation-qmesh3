@@ -9,13 +9,13 @@ Changes made from the original version include:
    - Modified Gmsh mesh generation to write meshes in MSH2 format (-format msh2) so that qmesh3.readGmsh() can successfully read generated meshes.
    - Successfully tested using qmesh3 and Gmsh 4.15.2.
      
-# Successfully generated:
-    -OrkneysAdjoint-v0.msh
+# Successfully generated
+    OrkneysAdjoint-v0.msh
     OrkneysAdjoint-v0.shp
-    -98,282 nodes
-    -166,355 elements
+    98,282 nodes
+    166,355 elements
 
-#This repository contains:
+# This repository contains
 
     Python scripts to build mesh metric rasters and Gmsh input files in qmesh3
     A curated shapefiles/ directory containing domain outlines, resolution outlines, and refinement regions
@@ -77,16 +77,19 @@ Key configuration fields (per domain)
 
 ---
 
+
 ## Running mesh generation
 
-From the repository root, with `qmesh3`
+From the repository root, with `qmesh3`:
 
 ```bash
 source qmesh-venv/bin/activate
 python mesh_generation.py
+```
 
 
-# Outputs
+
+### Outputs
 
 Running `mesh_generation.py` typically produces (names depend on your config):
 - One or more metric rasters: `*.nc` (e.g. `overall_domain.nc`, `PFmesh.nc`, `FoWmesh.nc`)
@@ -97,17 +100,26 @@ Running `mesh_generation.py` typically produces (names depend on your config):
 
 Note: the `.geo/.fld/.nc/.msh/.log` files are written inside the `shapefiles/` directory because the script changes into that folder.
 
+### Converting an existing mesh
 
+To create QGIS-friendly shapefile output from an existing mesh without regenerating it:
 
+```bash
+python msh_to_shp.py shapefiles/OrkneysAdjoint-v0.msh
+```
 
-#Troubleshooting
+Use `--qmesh-version qmesh3` when using qmesh3, or `--coordinate-system` to override the default `EPSG:32630` mesh CRS.
+
+---
+
+## Troubleshooting
 
 - **Missing `.shx` / `.dbf` / `.prj`**: a shapefile is a *set* of files. Ensure all components are present.
 - **Projection/CRS issues**: the input shapefiles are in `EPSG:4326`, while generated mesh files use `EPSG:32630`. The raster bounds in `input_params.py` must use the input shapefiles' coordinates, and gradation distances are in the target CRS's metres.
 
+---
 
-
-# Notes
+## Notes
 
 This repository focuses on mesh *generation inputs* and mesh creation for downstream hydrodynamic modelling. If you need the
 mesh in a particular format or with additional physical region tagging, say what solver/workflow you’re targeting and we
