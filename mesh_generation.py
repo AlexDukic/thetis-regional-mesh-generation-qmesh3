@@ -38,7 +38,7 @@ def get_qmesh_module(version):
         import qmesh
         qmesh.initialise()  # Initializing qgis API (only necessary when using qmeshcontainer)
     return qmesh
-
+from mesh_utils.qmesh_helpers import write_compatible_gmsh_mesh
 
 def insert_fld_to_geo(output_file_name, geo_file, inner_domains):
     """
@@ -150,7 +150,15 @@ def print_resolution_entry(resolution_entry, raster_bounds, raster_resolution,
 
 def run_gmsh(name):
     """Run Gmsh and stream its combined output to the current stdout."""
-    command = ["gmsh", "-2", name + ".geo", "-o", name + ".msh"]
+    command = [
+    "gmsh",
+    "-2",
+    "-format",
+    "msh2",
+    name + ".geo",
+    "-o",
+    name + ".msh"
+]
     sys.stdout.write("Running command: {}\n".format(" ".join(command)))
     process = subprocess.Popen(
         command,
@@ -269,7 +277,7 @@ if __name__ == '__main__':
     from input_params import overall_domain, inner_domains, meshname
 
     # Configuration for mesh generation
-    qmesh_version = 'qmeshcontainers'  # 'qmesh3' or 'qmeshcontainers'
+    qmesh_version = 'qmesh3'  # 'qmesh3' or 'qmeshcontainers'
     new_fld_files = True  # Set to True if need to generate new .fld and .geo files
     load_existing_raster = False  # Set to True to load files from existing .nc raster (won't generate new ones)
 
