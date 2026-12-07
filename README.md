@@ -8,13 +8,13 @@ Changes made from the original version include:
    - Added qmesh3 compatibility utilities.
    - Modified Gmsh mesh generation to write meshes in MSH2 format (-format msh2) so that qmesh3.readGmsh() can successfully read generated meshes.
    - Successfully tested using qmesh3 and Gmsh 4.15.2.
-   - 
- Successfully generated:
-    OrkneysAdjoint-v0.msh
+     
+# Successfully generated:
+    -OrkneysAdjoint-v0.msh
     OrkneysAdjoint-v0.shp
-    98,282 nodes
-    166,355 elements
----
+    -98,282 nodes
+    -166,355 elements
+
 #This repository contains:
 
     Python scripts to build mesh metric rasters and Gmsh input files in qmesh3
@@ -57,17 +57,17 @@ Important subfolders:
 - `shapefiles/refinement_regions/` — extra refinement regions (usually polygons for a specific area of interest)
 - `shapefiles/base_files/` — source shapefiles used to build/maintain the above
 
----
+
 
 ## Configuring the mesh
 
-Mesh configuration lives in `input_params.py`.
+Mesh configuration lives in `input_params.py`
 
-Conceptually:
+Conceptually
 - `overall_domain` describes the broad domain outline + resolution controls
 - `inner_domains` is a list of nested, higher-resolution domains whose `.fld` fields are inserted into the overall `.geo`
 
-Key configuration fields (per domain):
+Key configuration fields (per domain)
 - `name`: base name used for generated `.geo`, `.fld`, and `.nc`
 - `outline`: outline shapefile used as the domain boundary
 - `resolution_entries`: ordered reusable entries, each defining a shapefile and the gradation parameters passed to qmesh
@@ -86,7 +86,7 @@ source qmesh-venv/bin/activate
 python mesh_generation.py
 
 
-## Outputs
+# Outputs
 
 Running `mesh_generation.py` typically produces (names depend on your config):
 - One or more metric rasters: `*.nc` (e.g. `overall_domain.nc`, `PFmesh.nc`, `FoWmesh.nc`)
@@ -100,14 +100,14 @@ Note: the `.geo/.fld/.nc/.msh/.log` files are written inside the `shapefiles/` d
 
 
 
-## Troubleshooting
+#Troubleshooting
 
 - **Missing `.shx` / `.dbf` / `.prj`**: a shapefile is a *set* of files. Ensure all components are present.
 - **Projection/CRS issues**: the input shapefiles are in `EPSG:4326`, while generated mesh files use `EPSG:32630`. The raster bounds in `input_params.py` must use the input shapefiles' coordinates, and gradation distances are in the target CRS's metres.
 
 
 
-## Notes
+# Notes
 
 This repository focuses on mesh *generation inputs* and mesh creation for downstream hydrodynamic modelling. If you need the
 mesh in a particular format or with additional physical region tagging, say what solver/workflow you’re targeting and we
