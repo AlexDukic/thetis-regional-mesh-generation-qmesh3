@@ -8,8 +8,8 @@ Changes made from the original version include:
    - Added qmesh3 compatibility utilities.
    - Modified Gmsh mesh generation to write meshes in MSH2 format (-format msh2) so that qmesh3.readGmsh() can successfully read generated meshes.
    - Successfully tested using qmesh3 and Gmsh 4.15.2.
-   - Successfully generated:
-
+   - 
+ Successfully generated:
     OrkneysAdjoint-v0.msh
     OrkneysAdjoint-v0.shp
     98,282 nodes
@@ -79,7 +79,7 @@ Key configuration fields (per domain):
 
 ## Running mesh generation
 
-From the repository root, with `qmesh3`:
+From the repository root, with `qmesh3`
 
 ```bash
 source qmesh-venv/bin/activate
@@ -99,14 +99,13 @@ Note: the `.geo/.fld/.nc/.msh/.log` files are written inside the `shapefiles/` d
 
 
 
----
 
 ## Troubleshooting
 
 - **Missing `.shx` / `.dbf` / `.prj`**: a shapefile is a *set* of files. Ensure all components are present.
 - **Projection/CRS issues**: the input shapefiles are in `EPSG:4326`, while generated mesh files use `EPSG:32630`. The raster bounds in `input_params.py` must use the input shapefiles' coordinates, and gradation distances are in the target CRS's metres.
 
----
+
 
 ## Notes
 
