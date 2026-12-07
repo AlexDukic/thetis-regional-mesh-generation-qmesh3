@@ -16,8 +16,8 @@ Changes made from the original version include:
     166,355 elements
 
 ## This repository contains
-    -Python scripts to build mesh metric rasters and Gmsh input files in qmesh3
-    -A curated shapefiles/ directory containing domain outlines, resolution outlines, and refinement regions
+-Python scripts to build mesh metric rasters and Gmsh input files in qmesh3
+-A curated shapefiles/ directory containing domain outlines, resolution outlines, and refinement regions
 
 
 ---
